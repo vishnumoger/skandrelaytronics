@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { catalogProducts } from "./productCatalog.js";
 import { sectors } from "./content.js";
-import { CONTACT_ADDRESS, CONTACT_EMAIL, CONTACT_PHONE } from "./contactInfo.js";
+import { CONTACT_ADDRESS, CONTACT_EMAIL, CONTACT_PHONE_CONTACTS } from "./contactInfo.js";
 import "./interior-pages.css";
 
 const MAX_UPLOAD_COUNT = 10;
@@ -512,7 +512,13 @@ function ContactPage() {
           </article>
           <article className="contact-detail-card">
             <span>PHONE</span>
-            <a href={`tel:${CONTACT_PHONE.replace(/\s/g, "")}`}>{CONTACT_PHONE}</a>
+            <address>
+              {CONTACT_PHONE_CONTACTS.map(({ name, phone }) => (
+                <div key={name}>
+                  {name}: <a href={`tel:${phone.replace(/\s/g, "")}`}>{phone}</a>
+                </div>
+              ))}
+            </address>
           </article>
         </div>
       </section>
@@ -559,6 +565,7 @@ function RequestQuotePage() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    const form = event.currentTarget;
     if (fileError) {
       return;
     }
@@ -566,7 +573,7 @@ function RequestQuotePage() {
     setSubmitStatus("");
 
     try {
-      const formData = new FormData(event.currentTarget);
+      const formData = new FormData(form);
       const response = await fetch("/api/request-quote", {
         method: "POST",
         body: formData,
@@ -578,7 +585,7 @@ function RequestQuotePage() {
       }
 
       setSubmitStatus("Your quote request and attachments were sent successfully.");
-      event.currentTarget.reset();
+      form.reset();
       setSelectedFiles([]);
       setFileError("");
     } catch (error) {
