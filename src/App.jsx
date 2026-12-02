@@ -1,0 +1,367 @@
+import { useEffect, useState } from "react";
+import InteriorPage from "./InteriorPage.jsx";
+import { catalogProducts } from "./productCatalog.js";
+import { products, sectors } from "./content.js";
+import { CONTACT_EMAIL } from "./contactInfo.js";
+const ArrowUpRight = ({ size = 16 }) => (
+  <svg
+    aria-hidden="true"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M7 17 17 7M7 7h10v10" />
+  </svg>
+);
+
+const ArrowRight = ({ size = 17 }) => (
+  <svg
+    aria-hidden="true"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M5 12h14m-7-7 7 7-7 7" />
+  </svg>
+);
+
+const HexMark = () => (
+  <svg aria-hidden="true" viewBox="0 0 40 40" fill="none">
+    <path
+      d="M20 2.8 35 11.4v17.2L20 37.2 5 28.6V11.4L20 2.8Z"
+      stroke="currentColor"
+      strokeWidth="1.5"
+    />
+    <path
+      d="M12 20h16M20 12v16M14.4 14.4l11.2 11.2m0-11.2L14.4 25.6"
+      stroke="currentColor"
+      strokeWidth="1.25"
+      opacity=".7"
+    />
+    <circle cx="20" cy="20" r="3" fill="currentColor" />
+  </svg>
+);
+
+function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
+
+  useEffect(() => {
+    const product = catalogProducts.find((item) => currentPath === `/products/${item.slug}`);
+    const pageTitles = {
+      "/products": "Products",
+      "/solutions": "Solutions",
+      "/industries": "Industries",
+      "/approach": "Our approach",
+      "/about": "About us",
+      "/contact": "Get in touch",
+      "/request-quote": "Request a quote",
+    };
+    const pageTitle = pageTitles[currentPath];
+    document.title = product
+      ? `${product.title} | Skand Relaytronics`
+      : pageTitle
+        ? `${pageTitle} | Skand Relaytronics`
+      : currentPath === "/"
+        ? "Skand Relaytronics | Mission-ready connectivity"
+        : "Page not found | Skand Relaytronics";
+  }, [currentPath]);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <>
+      <div className="topline">
+        <div className="shell topline-inner">
+          <span>
+            <span className="status-dot" />
+            CONNECTING CRITICAL SYSTEMS
+          </span>
+          <span className="topline-right">MILITARY · DEFENSE · AEROSPACE · ROBOTICS</span>
+        </div>
+      </div>
+
+      <header className="site-header">
+        <div className="shell nav-inner">
+          <a className="brand" href="/" aria-label="Skand Relaytronics home" onClick={closeMenu}>
+            <img src="/logo.png" alt="Skand Relaytronics" />
+          </a>
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            <span />
+            <span />
+          </button>
+          <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Main navigation">
+            <a href="/products" onClick={closeMenu}>Products</a>
+            <a href="/solutions" onClick={closeMenu}>Solutions</a>
+            <a href="/industries" onClick={closeMenu}>Industries</a>
+            <a href="/approach" onClick={closeMenu}>Our approach</a>
+            <a href="/about" onClick={closeMenu}>About us</a>
+            <a href="/contact" onClick={closeMenu}>Contact</a>
+            <a className="nav-contact" href="/request-quote" onClick={closeMenu}>
+              Request a quote <ArrowUpRight />
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        {currentPath === "/" ? (
+          <>
+        <section className="hero" id="home">
+          <div className="hero-image" />
+          <div className="hero-grid" />
+          <div className="shell hero-content">
+            <div className="eyebrow hero-eyebrow">
+              <span className="eyebrow-line" />
+              ENGINEERED FOR WHAT'S NEXT
+            </div>
+            <h1>
+              When every
+              <br />
+              connection <span>counts.</span>
+            </h1>
+            <p className="hero-copy">
+              Mission-ready cable assemblies and military-grade connectors for the systems
+              that move us forward.
+            </p>
+            <div className="hero-actions">
+              <a className="button button-blue" href="#solutions">
+                Explore our solutions <ArrowRight />
+              </a>
+              <a className="text-link hero-text-link" href="#about">
+                Discover Skand <ArrowUpRight />
+              </a>
+            </div>
+            <div className="hero-index">
+              <span>01</span>
+              <span className="index-rule" />
+              <span>BUILT FOR THE MISSION</span>
+            </div>
+          </div>
+          <div className="hero-caption">
+            <span>PRECISION IN EVERY CONNECTION</span>
+            <span>SKAND RELAYTRONICS&nbsp; / &nbsp;EST. FOR THE FUTURE</span>
+          </div>
+          <a className="scroll-cue" href="#solutions" aria-label="Scroll to solutions">
+            <span />
+          </a>
+        </section>
+
+        <section className="intro-section" id="about">
+          <div className="shell intro-grid">
+            <div className="eyebrow intro-label">
+              <span className="eyebrow-line" />
+              BUILT AROUND RELIABILITY
+            </div>
+            <div className="intro-copy">
+              <h2>
+                Small connections.
+                <br />
+                <span>Big responsibility.</span>
+              </h2>
+              <p>
+                The most advanced systems depend on the parts you don't see. We bring
+                precision engineering and dependable interconnect solutions to complex,
+                high-stakes applications.
+              </p>
+              <a className="text-link dark-link" href="#approach">
+                How we work <ArrowRight />
+              </a>
+            </div>
+            <div className="intro-stamp" aria-hidden="true">
+              <HexMark />
+              <span>ENGINEERED<br />TO CONNECT</span>
+            </div>
+          </div>
+        </section>
+
+        <section className="solutions-section section-pad" id="solutions">
+          <div className="shell">
+            <div className="section-heading">
+              <div>
+                <div className="eyebrow">
+                  <span className="eyebrow-line" />
+                  WHAT WE DO
+                </div>
+                <h2>Connectivity, <span>considered.</span></h2>
+              </div>
+              <p>
+                From standard components to application-specific assemblies, we help
+                connect your most important systems.
+              </p>
+            </div>
+            <div className="product-grid">
+              {products.map((product) => (
+                <article className="product-card" key={product.number}>
+                  <div className="product-image-wrap">
+                    <img src={product.image} alt={product.alt} loading="lazy" />
+                    <span className="product-number">{product.number}</span>
+                    <span className="product-tag">{product.tag}</span>
+                  </div>
+                  <div className="product-info">
+                    <div>
+                      <h3>{product.title}</h3>
+                      <p>{product.description}</p>
+                    </div>
+                    <a href="#contact" aria-label={`Ask us about ${product.title}`}>
+                      <ArrowUpRight />
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div className="section-footnote">
+              <span>01 — 03</span>
+              <span>CONNECTIVITY THAT MEETS THE MOMENT.</span>
+              <a className="text-link dark-link" href="#contact">
+                Discuss your requirements <ArrowRight />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section className="industries-section" id="industries">
+          <div className="industries-image" />
+          <div className="industries-shade" />
+          <div className="shell industries-content">
+            <div className="eyebrow light-eyebrow">
+              <span className="eyebrow-line" />
+              WHERE WE MAKE A DIFFERENCE
+            </div>
+            <div className="industries-layout">
+              <div>
+                <h2>
+                  Ready for
+                  <br />
+                  <span>your world.</span>
+                </h2>
+                <p>
+                  Different missions. One standard: dependable performance, engineered
+                  around the application.
+                </p>
+              </div>
+              <div className="sector-list">
+                {sectors.map((sector) => (
+                  <a className="sector-row" href="#contact" key={sector.index}>
+                    <span className="sector-index">{sector.index}</span>
+                    <span className="sector-copy">
+                      <strong>{sector.title}</strong>
+                      <small>{sector.detail}</small>
+                    </span>
+                    <ArrowUpRight />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="approach-section section-pad" id="approach">
+          <div className="shell approach-grid">
+            <div className="approach-heading">
+              <div className="eyebrow">
+                <span className="eyebrow-line" />
+                THE SKAND APPROACH
+              </div>
+              <h2>
+                Detail is
+                <br />
+                <span>the difference.</span>
+              </h2>
+            </div>
+            <div className="approach-body">
+              <p className="approach-lead">
+                Dependable performance starts long before a system is switched on.
+              </p>
+              <p>
+                We focus on fit-for-purpose design, careful component selection, and
+                thoughtful integration—so every connection has a reason to be there.
+              </p>
+              <div className="principles">
+                <div><span>01</span>Application-led thinking</div>
+                <div><span>02</span>Precision in the details</div>
+                <div><span>03</span>Reliability by design</div>
+              </div>
+              <a className="button button-outline" href="#contact">
+                Start a conversation <ArrowUpRight />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section className="contact-section" id="contact">
+          <div className="shell contact-inner">
+            <div className="contact-mark"><HexMark /></div>
+            <div className="eyebrow light-eyebrow">
+              <span className="eyebrow-line" />
+              LET'S GET CONNECTED
+            </div>
+            <h2>
+              Your mission.
+              <br />
+              <span>Our next connection.</span>
+            </h2>
+            <p>
+              Have a project in mind? Tell us what you're building and let's explore
+              the right interconnect solution.
+            </p>
+            <a
+              className="button button-blue"
+              href={`mailto:${CONTACT_EMAIL}?subject=Skand%20Relaytronics%20inquiry`}
+            >
+              Get in touch <ArrowUpRight />
+            </a>
+          </div>
+          <div className="contact-coordinates" aria-hidden="true">SR / CONNECTED BY DESIGN</div>
+        </section>
+          </>
+        ) : (
+          <InteriorPage path={currentPath} />
+        )}
+      </main>
+
+      <footer className="site-footer">
+        <div className="shell footer-main">
+          <a className="footer-brand" href="/">
+            <img src="/logo.png" alt="Skand Relaytronics" />
+          </a>
+          <p>Engineered connectivity<br />for critical systems.</p>
+          <div className="footer-nav">
+            <a href="/products">Products</a>
+            <a href="/solutions">Solutions</a>
+            <a href="/industries">Industries</a>
+            <a href="/approach">Our approach</a>
+            <a href="/about">About us</a>
+            <a href="/contact">Contact</a>
+            <a href="/request-quote">Request a quote</a>
+          </div>
+          <a className="back-top" href="/" aria-label="Back to top">
+            <ArrowUpRight />
+          </a>
+        </div>
+        <div className="shell footer-bottom">
+          <span>© {new Date().getFullYear()} Skand Relaytronics. All rights reserved.</span>
+          <span>BUILT FOR WHAT MATTERS.</span>
+        </div>
+      </footer>
+    </>
+  );
+}
+
+export default App;

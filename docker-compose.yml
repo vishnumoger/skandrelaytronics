@@ -1,0 +1,9 @@
+services:
+  skand-relaytronics:
+    build:
+      context: .
+    env_file:
+      - .env
+    ports:
+      - "4173:4173"
+    restart: unless-stopped
