@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import InteriorPage from "./InteriorPage.jsx";
 import { catalogProducts } from "./productCatalog.js";
 import { products, sectors } from "./content.js";
-import { CONTACT_EMAIL } from "./contactInfo.js";
 const ArrowUpRight = ({ size = 16 }) => (
   <svg
     aria-hidden="true"
@@ -376,7 +375,7 @@ function App() {
             </p>
             <a
               className="button button-blue"
-              href={`mailto:${CONTACT_EMAIL}?subject=Skand%20Relaytronics%20inquiry`}
+              href="/contact"
             >
               Get in touch <ArrowUpRight />
             </a>

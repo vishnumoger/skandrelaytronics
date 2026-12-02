@@ -215,7 +215,7 @@ function PageCallout({ title = "Have a project in mind?", children }) {
         </div>
         <a
           className="button button-blue"
-          href={`mailto:${CONTACT_EMAIL}?subject=Skand%20Relaytronics%20inquiry`}
+          href="/contact"
         >
           Get in touch <span aria-hidden="true">↗</span>
         </a>
