@@ -60,9 +60,9 @@ function App() {
     const product = catalogProducts.find((item) => currentPath === `/products/${item.slug}`);
     const pageMetadata = {
       "/": {
-        title: "Cable Assemblies & Connectors | Skand Relaytronics",
+        title: "Skand Relaytronics Pvt Ltd | Cable Assemblies & Connectors",
         description:
-          "Explore engineered cable assemblies, harnesses, and military-grade connector solutions for aerospace, defence, avionics, and robotics from Skand Relaytronics.",
+          "Skand Relaytronics Pvt Ltd in Bengaluru engineers cable assemblies and military-grade connectors for aerospace, defence, avionics, and robotics.",
       },
       "/products": {
         title: "Cable & Harness Assemblies | Skand Relaytronics",
