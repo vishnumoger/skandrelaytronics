@@ -58,23 +58,76 @@ function App() {
 
   useEffect(() => {
     const product = catalogProducts.find((item) => currentPath === `/products/${item.slug}`);
-    const pageTitles = {
-      "/products": "Products",
-      "/solutions": "Solutions",
-      "/industries": "Industries",
-      "/approach": "Our approach",
-      "/about": "About us",
-      "/contact": "Get in touch",
-      "/request-quote": "Request a quote",
+    const pageMetadata = {
+      "/": {
+        title: "Cable Assemblies & Connectors | Skand Relaytronics",
+        description:
+          "Explore engineered cable assemblies, harnesses, and military-grade connector solutions for aerospace, defence, avionics, and robotics from Skand Relaytronics.",
+      },
+      "/products": {
+        title: "Cable & Harness Assemblies | Skand Relaytronics",
+        description:
+          "Explore cable and harness assemblies, circular and Micro-D connectors, RF, fibre-optic, and data interconnect products from Skand Relaytronics.",
+      },
+      "/solutions": {
+        title: "Custom Cable Assembly Solutions | Skand Relaytronics",
+        description:
+          "Find cable assembly and interconnect solutions shaped around your system interfaces, application, and operating environment.",
+      },
+      "/industries": {
+        title: "Aerospace & Defence Connectivity | Skand Relaytronics",
+        description:
+          "Explore interconnect solutions for aerospace, defence, avionics, robotics, and other demanding operating environments.",
+      },
+      "/approach": {
+        title: "Our Engineering Approach | Skand Relaytronics",
+        description:
+          "Learn how Skand Relaytronics considers application requirements, connector selection, and assembly integration.",
+      },
+      "/about": {
+        title: "About Skand Relaytronics | Interconnect Engineering",
+        description:
+          "Meet Skand Relaytronics, a Bengaluru company focused on cable assemblies and connector solutions for critical systems.",
+      },
+      "/contact": {
+        title: "Contact Skand Relaytronics | Bengaluru, India",
+        description:
+          "Contact Skand Relaytronics in Bengaluru about cable assemblies, connectors, and your project’s interconnect requirements.",
+      },
+      "/request-quote": {
+        title: "Request a Quote | Skand Relaytronics",
+        description:
+          "Share your application, quantities, delivery needs, and technical requirements with the Skand Relaytronics team.",
+        robots: "noindex,follow",
+      },
     };
-    const pageTitle = pageTitles[currentPath];
-    document.title = product
-      ? `${product.title} | Skand Relaytronics`
-      : pageTitle
-        ? `${pageTitle} | Skand Relaytronics`
-      : currentPath === "/"
-        ? "Skand Relaytronics | Mission-ready connectivity"
-        : "Page not found | Skand Relaytronics";
+    const metadata = product
+      ? {
+          title: `${product.title} | Skand Relaytronics`,
+          description: product.heroDescription || product.summary,
+        }
+      : pageMetadata[currentPath] || {
+          title: "Page not found | Skand Relaytronics",
+          description: "The requested page could not be found.",
+          robots: "noindex,follow",
+        };
+    const canonicalUrl = `${window.location.origin}${currentPath}`;
+    document.title = metadata.title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", metadata.description);
+    document.querySelector('meta[name="robots"]')?.setAttribute("content", metadata.robots || "index,follow");
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", canonicalUrl);
+
+    const socialMetadata = {
+      "og:title": metadata.title,
+      "og:description": metadata.description,
+      "og:url": canonicalUrl,
+      "twitter:title": metadata.title,
+      "twitter:description": metadata.description,
+    };
+    for (const [property, content] of Object.entries(socialMetadata)) {
+      document.querySelector(`meta[property="${property}"], meta[name="${property}"]`)
+        ?.setAttribute("content", content);
+    }
   }, [currentPath]);
 
   const closeMenu = () => setMenuOpen(false);
