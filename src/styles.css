@@ -826,6 +826,76 @@ img {
   transition: color 160ms ease;
 }
 
+.footer-social-icons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-social-icons > span {
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #3b4851;
+  border-radius: 50%;
+  color: #bcc7ce;
+  transition: color 160ms ease, background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.footer-social-icons > span:hover {
+  transform: translateY(-2px);
+}
+
+.footer-social-icons > span[aria-label="Twitter"]:hover {
+  border-color: #1d9bf0;
+  color: #fff;
+  background: #1d9bf0;
+}
+
+.footer-social-icons > span[aria-label="Facebook"]:hover {
+  border-color: #1877f2;
+  color: #fff;
+  background: #1877f2;
+}
+
+.footer-social-icons > span[aria-label="Instagram"]:hover {
+  border-color: #d62976;
+  color: #fff;
+  background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+}
+
+.footer-social-icons > span[aria-label="LinkedIn"]:hover {
+  border-color: #0a66c2;
+  color: #fff;
+  background: #0a66c2;
+}
+
+.footer-social-icons svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.footer-social-icons > span[aria-label="Facebook"] svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+.footer-social-icons > span[aria-label="LinkedIn"] svg {
+  stroke-width: 2.1;
+}
+
+.footer-social-dot {
+  fill: currentColor;
+  stroke: none;
+}
+
 .back-top {
   display: flex;
   width: 35px;

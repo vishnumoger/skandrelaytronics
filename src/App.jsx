@@ -403,6 +403,30 @@ function App() {
             <a href="/contact">Contact</a>
             <a href="/request-quote">Request a quote</a>
           </div>
+          <div className="footer-social-icons" role="group" aria-label="Social media">
+            <span role="img" aria-label="Twitter">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5 4 19 20M19 4 5 20" />
+              </svg>
+            </span>
+            <span role="img" aria-label="Facebook">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M13.5 21v-8h2.8l.4-3h-3.2V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.5v3h2.6v8h3.4Z" />
+              </svg>
+            </span>
+            <span role="img" aria-label="Instagram">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <rect x="4" y="4" width="16" height="16" rx="4" />
+                <circle cx="12" cy="12" r="3.5" />
+                <circle className="footer-social-dot" cx="17.5" cy="6.8" r="1" />
+              </svg>
+            </span>
+            <span role="img" aria-label="LinkedIn">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M6.5 9v9M6.5 6.5v.1M11 18v-9m0 4c0-2.2 1.2-3.2 3-3.2s3 1 3 3.2v5" />
+              </svg>
+            </span>
+          </div>
           <a className="back-top" href="/" aria-label="Back to top">
             <ArrowUpRight />
           </a>
