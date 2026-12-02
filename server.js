@@ -116,8 +116,25 @@ app.post("/api/request-quote", upload.array("supportingFiles", maxFiles), async 
     });
     response.json({ success: true });
   } catch (error) {
-    console.error("Quote email delivery failed:", error.message);
-    response.status(502).json({ error: "The quote could not be sent. Please try again later." });
+    const isAuthenticationError = error.code === "EAUTH" || error.responseCode === 535;
+    console.error("Quote email delivery failed:", {
+      code: error.code,
+      responseCode: error.responseCode,
+      message: error.message,
+    });
+
+    if (isAuthenticationError) {
+      response.status(503).json({
+        error: `The email service could not authenticate. Please contact ${mailTo} while we resolve this.`,
+        code: "SMTP_AUTH_FAILED",
+      });
+      return;
+    }
+
+    response.status(502).json({
+      error: "The quote could not be sent. Please try again later.",
+      code: "SMTP_DELIVERY_FAILED",
+    });
   }
 });
 
