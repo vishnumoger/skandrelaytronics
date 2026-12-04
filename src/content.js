@@ -36,20 +36,24 @@ export const sectors = [
     index: "01",
     title: "Aerospace",
     detail: "Connectivity for flight-critical systems.",
+    market: "Aerospace & Aviation",
   },
   {
     index: "02",
     title: "Defense",
     detail: "Rugged solutions for demanding missions.",
+    market: "Defence & Military",
   },
   {
     index: "03",
     title: "Avionics",
     detail: "Precision interconnects for onboard systems.",
+    market: "Avionics & Mission Systems",
   },
   {
     index: "04",
     title: "Robotics",
     detail: "Reliable links for intelligent machines.",
+    market: "Robotics & Electro-Optics",
   },
 ];

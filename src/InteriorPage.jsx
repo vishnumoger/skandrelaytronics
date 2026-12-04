@@ -227,13 +227,16 @@ function PageCallout({ title = "Have a project in mind?", children }) {
 function ProductsPage() {
   const [search, setSearch] = useState("");
   const [family, setFamily] = useState("");
-  const [market, setMarket] = useState("");
-  const [application, setApplication] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
-  const productsPerPage = 20;
   const productFamilies = [...new Set(catalogProducts.map((product) => product.family))].sort();
   const markets = [...new Set(catalogProducts.flatMap((product) => product.markets))].sort();
   const applications = [...new Set(catalogProducts.flatMap((product) => product.applications))].sort();
+  const [market, setMarket] = useState(() => {
+    const requestedMarket = new URLSearchParams(window.location.search).get("market");
+    return markets.includes(requestedMarket) ? requestedMarket : "";
+  });
+  const [application, setApplication] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const productsPerPage = 20;
   const searchTerm = search.trim().toLocaleLowerCase();
   const filteredProducts = catalogProducts.filter((product) => {
     const searchableText = [

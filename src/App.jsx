@@ -310,7 +310,11 @@ function App() {
               </div>
               <div className="sector-list">
                 {sectors.map((sector) => (
-                  <a className="sector-row" href="#contact" key={sector.index}>
+                  <a
+                    className="sector-row"
+                    href={`/products?market=${encodeURIComponent(sector.market)}`}
+                    key={sector.index}
+                  >
                     <span className="sector-index">{sector.index}</span>
                     <span className="sector-copy">
                       <strong>{sector.title}</strong>
