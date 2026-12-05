@@ -632,6 +632,16 @@ img {
   color: #75baf0;
 }
 
+.sector-row:focus-visible,
+.page-sector-card:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.sector-row:focus-visible {
+  color: #75baf0;
+}
+
 .sector-index {
   align-self: flex-start;
   padding-top: 23px;

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { catalogProducts } from "./productCatalog.js";
 import { sectors } from "./content.js";
 import { CONTACT_ADDRESS, CONTACT_EMAIL, CONTACT_PHONE_CONTACTS } from "./contactInfo.js";
@@ -225,18 +225,27 @@ function PageCallout({ title = "Have a project in mind?", children }) {
 }
 
 function ProductsPage() {
+  const requestedMarket = new URLSearchParams(window.location.search).get("market");
+  const availableMarkets = new Set(catalogProducts.flatMap((product) => product.markets));
   const [search, setSearch] = useState("");
   const [family, setFamily] = useState("");
+  const [market, setMarket] = useState(() =>
+    availableMarkets.has(requestedMarket) ? requestedMarket : "",
+  );
+  const [application, setApplication] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const catalogToolbarRef = useRef(null);
+  const productsPerPage = 20;
   const productFamilies = [...new Set(catalogProducts.map((product) => product.family))].sort();
   const markets = [...new Set(catalogProducts.flatMap((product) => product.markets))].sort();
   const applications = [...new Set(catalogProducts.flatMap((product) => product.applications))].sort();
-  const [market, setMarket] = useState(() => {
-    const requestedMarket = new URLSearchParams(window.location.search).get("market");
-    return markets.includes(requestedMarket) ? requestedMarket : "";
-  });
-  const [application, setApplication] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
-  const productsPerPage = 20;
+
+  useEffect(() => {
+    if (market) {
+      catalogToolbarRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, []);
+
   const searchTerm = search.trim().toLocaleLowerCase();
   const filteredProducts = catalogProducts.filter((product) => {
     const searchableText = [
@@ -272,7 +281,7 @@ function ProductsPage() {
             </div>
             <p>Search by product family, market, or application to find the right interconnect product.</p>
           </div>
-          <div className="catalog-toolbar" aria-label="Filter products">
+          <div className="catalog-toolbar" aria-label="Filter products" ref={catalogToolbarRef}>
             <label className="catalog-search">
               <input
                 type="search"
@@ -424,11 +433,15 @@ function IndustriesPage() {
           </div>
           <div className="page-sector-grid">
             {sectors.map((sector) => (
-              <article className="page-sector-card" key={sector.index}>
+              <a
+                className="page-sector-card"
+                href={`/products?market=${encodeURIComponent(sector.market)}`}
+                key={sector.index}
+              >
                 <span>{sector.index}</span>
                 <h3>{sector.title}</h3>
                 <p>{sector.detail}</p>
-              </article>
+              </a>
             ))}
           </div>
         </div>
