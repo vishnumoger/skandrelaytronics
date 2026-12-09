@@ -262,16 +262,29 @@ function App() {
               {products.map((product) => (
                 <article className="product-card" key={product.number}>
                   <div className="product-image-wrap">
-                    <img src={product.image} alt={product.alt} loading="lazy" />
+                    <a
+                      className="product-image-link"
+                      href={`/products?search=${encodeURIComponent(product.title)}`}
+                      aria-label={`View ${product.title} in products`}
+                    >
+                      <img src={product.image} alt={product.alt} loading="lazy" />
+                    </a>
                     <span className="product-number">{product.number}</span>
                     <span className="product-tag">{product.tag}</span>
                   </div>
                   <div className="product-info">
                     <div>
-                      <h3>{product.title}</h3>
+                      <h3>
+                        <a href={`/products?search=${encodeURIComponent(product.title)}`}>
+                          {product.title}
+                        </a>
+                      </h3>
                       <p>{product.description}</p>
                     </div>
-                    <a href="#contact" aria-label={`Ask us about ${product.title}`}>
+                    <a
+                      href={`/products?search=${encodeURIComponent(product.title)}`}
+                      aria-label={`View ${product.title} in products`}
+                    >
                       <ArrowUpRight />
                     </a>
                   </div>

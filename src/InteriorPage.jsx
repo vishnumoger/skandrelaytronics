@@ -225,9 +225,11 @@ function PageCallout({ title = "Have a project in mind?", children }) {
 }
 
 function ProductsPage() {
-  const requestedMarket = new URLSearchParams(window.location.search).get("market");
+  const searchParams = new URLSearchParams(window.location.search);
+  const requestedMarket = searchParams.get("market");
+  const requestedSearch = searchParams.get("search") ?? "";
   const availableMarkets = new Set(catalogProducts.flatMap((product) => product.markets));
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(requestedSearch);
   const [family, setFamily] = useState("");
   const [market, setMarket] = useState(() =>
     availableMarkets.has(requestedMarket) ? requestedMarket : "",
@@ -241,12 +243,16 @@ function ProductsPage() {
   const applications = [...new Set(catalogProducts.flatMap((product) => product.applications))].sort();
 
   useEffect(() => {
-    if (market) {
+    if (market || search) {
       catalogToolbarRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   }, []);
 
   const searchTerm = search.trim().toLocaleLowerCase();
+  const searchAliases = {
+    "military-grade connectors": ["military", "connector"],
+    "custom interconnects": ["custom", "interconnect"],
+  };
   const filteredProducts = catalogProducts.filter((product) => {
     const searchableText = [
       product.title,
@@ -258,9 +264,12 @@ function ProductsPage() {
       ...product.applications,
       ...product.specifications,
     ].join(" ").toLocaleLowerCase();
+    const searchMatches = searchAliases[searchTerm]
+      ? searchAliases[searchTerm].every((term) => searchableText.includes(term))
+      : searchableText.includes(searchTerm);
 
     return (
-      (!searchTerm || searchableText.includes(searchTerm)) &&
+      (!searchTerm || searchMatches) &&
       (!family || product.family === family) &&
       (!market || product.markets.includes(market)) &&
       (!application || product.applications.includes(application))
