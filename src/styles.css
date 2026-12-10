@@ -853,7 +853,8 @@ img {
   gap: 8px;
 }
 
-.footer-social-icons > span {
+.footer-social-icons > span,
+.footer-social-icons > a {
   display: inline-flex;
   width: 30px;
   height: 30px;
@@ -862,10 +863,12 @@ img {
   border: 1px solid #3b4851;
   border-radius: 50%;
   color: #bcc7ce;
+  text-decoration: none;
   transition: color 160ms ease, background 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
 
-.footer-social-icons > span:hover {
+.footer-social-icons > span:hover,
+.footer-social-icons > a:hover {
   transform: translateY(-2px);
 }
 
@@ -875,13 +878,13 @@ img {
   background: #1d9bf0;
 }
 
-.footer-social-icons > span[aria-label="Facebook"]:hover {
+.footer-social-icons > a[aria-label="Facebook"]:hover {
   border-color: #1877f2;
   color: #fff;
   background: #1877f2;
 }
 
-.footer-social-icons > span[aria-label="Instagram"]:hover {
+.footer-social-icons > a[aria-label="Instagram"]:hover {
   border-color: #d62976;
   color: #fff;
   background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
@@ -903,7 +906,7 @@ img {
   stroke-width: 1.7;
 }
 
-.footer-social-icons > span[aria-label="Facebook"] svg {
+.footer-social-icons > a[aria-label="Facebook"] svg {
   fill: currentColor;
   stroke: none;
 }
