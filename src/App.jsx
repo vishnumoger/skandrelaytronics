@@ -110,7 +110,7 @@ function App() {
           description: "The requested page could not be found.",
           robots: "noindex,follow",
         };
-    const canonicalUrl = `${window.location.origin}${currentPath}`;
+    const canonicalUrl = `https://skandrelaytronics.com${currentPath}`;
     document.title = metadata.title;
     document.querySelector('meta[name="description"]')?.setAttribute("content", metadata.description);
     document.querySelector('meta[name="robots"]')?.setAttribute("content", metadata.robots || "index,follow");
@@ -120,6 +120,8 @@ function App() {
       "og:title": metadata.title,
       "og:description": metadata.description,
       "og:url": canonicalUrl,
+      "og:type": "website",
+      "og:image": "https://skandrelaytronics.com/logo.png",
       "twitter:title": metadata.title,
       "twitter:description": metadata.description,
     };
