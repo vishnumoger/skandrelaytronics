@@ -530,6 +530,15 @@ function ContactPage() {
             <address>
               {CONTACT_ADDRESS.map((line) => <span key={line}>{line}<br /></span>)}
             </address>
+            <p>Serving engineering and manufacturing customers in Bengaluru and across India.</p>
+            <a
+              className="text-link dark-link"
+              href="https://www.google.com/maps/search/?api=1&query=LVS+HEIGHT%2C+Hallehalli+Main+Road%2C+TC+Palya%2C+Bangalore+560036"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View address on Google Maps <span aria-hidden="true">↗</span>
+            </a>
           </article>
           <article className="contact-detail-card">
             <span>EMAIL</span>

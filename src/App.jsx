@@ -376,6 +376,25 @@ function App() {
           </div>
         </section>
 
+        <section className="section-pad page-body local-presence-section" id="bengaluru-connectivity">
+          <div className="shell">
+            <div className="eyebrow"><span className="eyebrow-line" />BASED IN BENGALURU, INDIA</div>
+            <h2>Interconnect solutions for <span>demanding applications.</span></h2>
+            <p>
+              Skand Relaytronics Pvt Ltd is based at LVS HEIGHT, Hallehalli Main Road,
+              TC Palya, Bangalore – 560036. We work with engineering and procurement
+              teams on cable assemblies, wire harnesses, circular connectors, RF and
+              microwave interconnects, and application-specific connectivity for
+              aerospace, defence, avionics and robotics projects.
+            </p>
+            <p>
+              Contact our team to discuss your drawing, interface requirements,
+              quantities, test expectations and project timeline.
+            </p>
+            <a className="button button-blue" href="/contact">Contact our Bengaluru team <ArrowUpRight /></a>
+          </div>
+        </section>
+
         <section className="contact-section" id="contact">
           <div className="shell contact-inner">
             <div className="contact-mark"><HexMark /></div>
