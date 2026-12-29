@@ -10,6 +10,10 @@
     />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://skandrelaytronics.com/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image:alt" content="Skand Relaytronics — engineered connectivity for critical systems" />
+    <meta name="twitter:image" content="https://skandrelaytronics.com/logo.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Skand Relaytronics" />
     <meta property="og:title" content="Skand Relaytronics Pvt Ltd | Cable Assemblies &amp; Connectors" />
@@ -29,29 +33,62 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Skand Relaytronics Pvt Ltd",
-        "alternateName": "Skand Relaytronics",
-        "url": "https://skandrelaytronics.com/",
-        "logo": "https://skandrelaytronics.com/logo.png",
-        "email": "sales@skandrelaytronics.com",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "LVS HEIGHT, HALLEHALLI MAIN ROAD, ADJACENT TO CHRIST RESIDENTIAL SCHOOL, TC PALYA",
-          "addressLocality": "Bangalore",
-          "postalCode": "560036",
-          "addressCountry": "IN"
-        },
-        "contactPoint": [
+        "@graph": [
           {
-            "@type": "ContactPoint",
-            "telephone": "+91 9880122231",
-            "contactType": "sales"
+            "@type": "Organization",
+            "@id": "https://skandrelaytronics.com/#organization",
+            "name": "Skand Relaytronics Pvt Ltd",
+            "alternateName": "Skand Relaytronics",
+            "url": "https://skandrelaytronics.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://skandrelaytronics.com/logo.png"
+            },
+            "description": "Skand Relaytronics provides cable assemblies, wire harnesses, connectors and interconnect solutions for demanding engineering applications.",
+            "email": "sales@skandrelaytronics.com",
+            "knowsAbout": [
+              "Cable assemblies",
+              "Wire harnesses",
+              "Circular connectors",
+              "Micro-D and D-sub connectors",
+              "RF and microwave assemblies",
+              "Fibre-optic interconnects",
+              "Aerospace and defence connectivity"
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "LVS HEIGHT, HALLEHALLI MAIN ROAD, ADJACENT TO CHRIST RESIDENTIAL SCHOOL, TC PALYA",
+              "addressLocality": "Bangalore",
+              "postalCode": "560036",
+              "addressCountry": "IN"
+            },
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "telephone": "+91 9880122231",
+                "contactType": "sales",
+                "email": "sales@skandrelaytronics.com"
+              },
+              {
+                "@type": "ContactPoint",
+                "telephone": "+91 9844811664",
+                "contactType": "sales"
+              }
+            ],
+            "sameAs": [
+              "https://www.facebook.com/people/SKAND-Relaytronics-Private-Limited/61597193590257/",
+              "https://www.instagram.com/skandrelaytronics/"
+            ]
           },
           {
-            "@type": "ContactPoint",
-            "telephone": "+91 9844811664",
-            "contactType": "sales"
+            "@type": "WebSite",
+            "@id": "https://skandrelaytronics.com/#website",
+            "url": "https://skandrelaytronics.com/",
+            "name": "Skand Relaytronics",
+            "publisher": {
+              "@id": "https://skandrelaytronics.com/#organization"
+            },
+            "inLanguage": "en-IN"
           }
         ]
       }
