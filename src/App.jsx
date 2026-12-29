@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import InteriorPage from "./InteriorPage.jsx";
 import { catalogProducts } from "./productCatalog.js";
 import { products, sectors } from "./content.js";
+import ResourcesPage from "./ResourcesPage.jsx";
+import { resources } from "./resources.js";
 const ArrowUpRight = ({ size = 16 }) => (
   <svg
     aria-hidden="true"
@@ -56,6 +58,13 @@ function App() {
   const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
 
   useEffect(() => {
+    const resource = resources.find((item) => currentPath === `/resources/${item.slug}`);
+    const isResourceIndex = currentPath === "/resources";
+    const resourceMetadata = resource
+      ? { title: `${resource.title} | Skand Relaytronics`, description: resource.description }
+      : isResourceIndex
+        ? { title: "Engineering Resources | Skand Relaytronics", description: "Practical engineering guides for RF cable assemblies, circular connector harnesses and aerospace and defence interconnect projects." }
+        : null;
     const product = catalogProducts.find((item) => currentPath === `/products/${item.slug}`);
     const pageMetadata = {
       "/": {
@@ -100,7 +109,7 @@ function App() {
         robots: "noindex,follow",
       },
     };
-    const metadata = product
+    const metadata = resourceMetadata || (product
       ? {
           title: `${product.title} | Skand Relaytronics`,
           description: product.heroDescription || product.summary,
@@ -109,7 +118,7 @@ function App() {
           title: "Page not found | Skand Relaytronics",
           description: "The requested page could not be found.",
           robots: "noindex,follow",
-        };
+        });
     const canonicalUrl = `https://skandrelaytronics.com${currentPath}`;
     document.title = metadata.title;
     document.querySelector('meta[name="description"]')?.setAttribute("content", metadata.description);
@@ -162,6 +171,7 @@ function App() {
           </button>
           <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Main navigation">
             <a href="/products" onClick={closeMenu}>Products</a>
+            <a href="/resources" onClick={closeMenu}>Resources</a>
             <a href="/solutions" onClick={closeMenu}>Solutions</a>
             <a href="/industries" onClick={closeMenu}>Industries</a>
             <a href="/approach" onClick={closeMenu}>Our approach</a>
@@ -175,7 +185,9 @@ function App() {
       </header>
 
       <main>
-        {currentPath === "/" ? (
+        {currentPath.startsWith("/resources") ? (
+          <ResourcesPage path={currentPath} />
+        ) : currentPath === "/" ? (
           <>
         <section className="hero" id="home">
           <div className="hero-image" />
@@ -415,6 +427,7 @@ function App() {
           <p>Engineered connectivity<br />for critical systems.</p>
           <div className="footer-nav">
             <a href="/products">Products</a>
+            <a href="/resources">Engineering resources</a>
             <a href="/solutions">Solutions</a>
             <a href="/industries">Industries</a>
             <a href="/approach">Our approach</a>
