@@ -12,6 +12,10 @@ const staticPaths = [
   "/approach",
   "/about",
   "/contact",
+  "/resources",
+  "/resources/rf-coaxial-cable-assembly-selection",
+  "/resources/mil-dtl-38999-harness-specification-checklist",
+  "/resources/aerospace-defence-cable-harness-design-checklist",
 ];
 
 const catalog = await readFile(path.join(projectDirectory, "src", "product-catalog.tsv"), "utf8");
